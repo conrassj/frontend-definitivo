@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hospedín</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <span>Hospedín</span>
+      </div>
+      <nav class="nav">
+        <button id="btn-logout-top" class="link" type="button" title="Cerrar sesión">Cerrar sesión</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container app">
+    <!-- LOGIN -->
+    <section id="screen-login" class="screen active" aria-label="Iniciar sesión">
+      <div class="panel">
+        <h1 class="title">Hospedín</h1>
+        <form id="form-login" class="form">
+          <label class="sr-only" for="email">Correo electrónico</label>
+          <input class="input" id="email" type="email" placeholder="email@domain.com" autocomplete="username" />
+          <label class="sr-only" for="password">Contraseña</label>
+          <input class="input" id="password" type="password" placeholder="contraseña" autocomplete="current-password" />
+          <button class="btn" type="submit">Continuar</button>
+          <p class="error" id="error-login" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ROL -->
+    <section id="screen-rol" class="screen" aria-label="Elegir rol">
+      <div class="panel">
+        <h2 class="subtitle center">Elegí qué querés ser</h2>
+        <div class="role-select" role="group" aria-label="Seleccioná tu rol">
+          <button id="btn-rol-huesped" type="button" class="role">Huésped</button>
+          <button id="btn-rol-anfitrion" type="button" class="role">Anfitrión</button>
+        </div>
+        <button id="btn-rol-continuar" class="btn" type="button">Continuar</button>
+        <button id="btn-logout-rol" class="link mt-1" type="button">Cerrar sesión</button>
+      </div>
+    </section>
+
+    <!-- HUÉSPED: HOME -->
+    <section id="screen-guest-home" class="screen" aria-label="Home huésped">
+      <div class="toolbar">
+        <input class="search" type="search" placeholder="Buscar hospedajes..." />
+        <div class="toolbar-actions">
+          <button class="chip ghost">Favoritos</button>
+          <button class="chip ghost">Historial</button>
+          <button class="chip ghost">Reservas</button>
+          <button class="chip ghost">Pedidos</button>
+        </div>
+        <div id="guest-grid" class="cards-grid"></div>
+      </div>
+
+      <h3 class="section-title">Categorías</h3>
+      <div class="categories">
+        <button class="cat"><span class="cat-thumb"><img src="img/hotel.jpg" alt="Hoteles"></span><small>Hoteles</small></button>
+        <button class="cat"><span class="cat-thumb"><img src="img/casa.jpg" alt="Casas"></span><small>Casas</small></button>
+        <button class="cat"><span class="cat-thumb"><img src="img/depto.jpg" alt="Deptos"></span><small>Deptos</small></button>
+        <button class="cat"><span class="cat-thumb"><img src="img/domo.jpg" alt="Domos"></span><small>Domos</small></button>
+      </div>
+
+      <h3 class="section-title">Hospedajes en Tendencia</h3>
+      <div class="carousel">
+        <div class="hero-card"><img src="img/tend1.jpg" alt="Tendencia 1"></div>
+        <div class="hero-card"><img src="img/tend2.jpg" alt="Tendencia 2"></div>
+        <div class="hero-card"><img src="img/tend3.jpg" alt="Tendencia 3"></div>
+      </div>
+
+      <h3 class="section-title">Alquileres Frecuentes</h3>
+      <div class="row-cards">
+        <article class="h-card">
+          <div class="thumb lg"><img src="img/alqu1.jpg" alt="Mansión Vital"></div>
+          <div class="meta"><p>Mansión Viral</p><small>180.000$</small></div>
+        </article>
+        <article class="h-card">
+          <div class="thumb lg"><img src="img/alqu2.jpg" alt="La Adoffina"></div>
+          <div class="meta"><p>Casa La Feliz</p><small>50.000$</small></div>
+        </article>
+        <article class="h-card">
+          <div class="thumb lg"><img src="img/alqu3.jpg" alt="Planta Bajar"></div>
+          <div class="meta"><p>Casa en la Playa</p><small>110.000$</small></div>
+        </article>
+      </div>
+
+      <nav class="tabbar">
+        <button class="tab is-active" data-guest="home">🏠</button>
+        <button class="tab" data-guest="booking">📍</button>
+        <button class="tab" data-guest="chat">💬</button>
+        <button class="tab" data-guest="checkout">🧾</button>
+      </nav>
+    </section>
+
+    <!-- HUÉSPED: BOOKING -->
+    <section id="screen-guest-booking" class="screen" aria-label="Resultados de búsqueda">
+      <div class="searchbar">
+        <input class="search wide" type="search" value="Mar del Plata" />
+        <button class="chip">Filtro</button>
+        <button class="chip">Clasificar</button>
+        <span class="muted">99 resultados</span>
+      </div>
+
+      <div class="booking-grid">
+        <div class="map"><img src="img/map-mdp.JPG" alt="Mapa de Mar del Plata"></div>
+        <div class="result-card card">
+          <div class="thumb xl"><img src="img/booking1.jpg" alt="Depto frente a playa grande"></div>
+          <div class="result-body">
+            <h4>Mansion en La Feliz</h4>
+            <div class="muted small">★ 4.8 (273 reseñas) • 2 km</div>
+            <div class="price-line"><strong>100.000$</strong> / noche</div>
+            <div class="row-actions">
+              <button class="btn secondary" id="btn-msg-host">Mensaje</button>
+              <button class="btn" id="btn-select-prop">Seleccionar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="tabbar">
+        <button class="tab" data-guest="home">🏠</button>
+        <button class="tab is-active" data-guest="booking">📍</button>
+        <button class="tab" data-guest="chat">💬</button>
+        <button class="tab" data-guest="checkout">🧾</button>
+      </nav>
+    </section>
+
+
+    <!-- HUÉSPED: CHECKOUT -->
+    <section id="screen-guest-checkout" class="screen" aria-label="Checkout">
+      <h3 class="section-title">Pantalla de pago</h3>
+      <div class="checkout">
+        <div class="check-row"><span>FECHA</span><strong>12 – 15 de Enero</strong></div>
+        <div class="check-row"><span>PRECIO</span><strong>$400.000 · Estadia | 4 días</strong></div>
+        <div class="check-row"><span>PAGO</span><strong>Visa ••1234</strong></div>
+        <div class="check-row"><span>PROMOCIONES</span><button class="link small">Aplicar código promocional</button></div>
+        <div class="check-row article">
+          <span>ARTÍCULOS</span>
+          <div class="art">
+            <div class="thumb sm"><img src="img/checkout1.jpg" alt="Depto frente a la playa"></div>
+            <div>
+              <strong>Mansion en La Feliz</strong><br>
+              <small>Ideal para ir con los amigos!</small>
+            </div>
+            <strong class="price">$100.000</strong>
+          </div>
+        </div>
+        <div class="total"><div class="grand"><span>Total</span><strong>$400.000</strong></div></div>
+        <button class="btn" id="btn-reservar">Reservar</button>
+        <p id="ok-reserva" class="ok hidden">¡Reserva registrada (muchas gracias)!</p>
+      </div>
+
+      <nav class="tabbar">
+        <button class="tab" data-guest="home">🏠</button>
+        <button class="tab" data-guest="booking">📍</button>
+        <button class="tab" data-guest="chat">💬</button>
+        <button class="tab is-active" data-guest="checkout">🧾</button>
+      </nav>
+    </section>
+
+    <!-- ANFITRIÓN -->
+    <section id="screen-anfitrion" class="screen" aria-label="Inicio anfitrión">
+      <div class="host-header">
+        <h2 class="section-title">Tus propiedades</h2>
+        <div class="host-actions">
+          <button id="btn-open-host-form" class="btn secondary" type="button">+ Agregar propiedad</button>
+          <button id="btn-reset-host" class="btn secondary" type="button">Resetear propiedades</button>
+          <button class="link" id="btn-logout-host" type="button">Cerrar sesión</button>
+        </div>
+      </div>
+
+      <!-- grilla dinámica -->
+      <div id="host-grid" class="grid-3"></div>
+
+      <!-- formulario alta/edición -->
+      <div id="host-form-wrap" class="panel host-form hidden" aria-hidden="true">
+        <h3 class="subtitle" id="host-form-title">Nueva propiedad</h3>
+        <form id="host-form" class="form">
+          <div class="uploader">
+            <label for="host-image" class="uploader-box">
+              <span>Subir imagen</span>
+              <small>JPG o PNG</small>
+            </label>
+            <input id="host-image" type="file" accept="image/*" class="sr-only" />
+            <div id="host-preview" class="preview-thumb"></div>
+          </div>
+
+          <input id="host-title" class="input" type="text" placeholder="Título (ej: Depto con vista al mar)" />
+          <input id="host-city" class="input" type="text" placeholder="Ciudad (ej: Mar del Plata)" />
+          <input id="host-price" class="input" type="number" min="0" step="1" placeholder="Precio por noche (ej: 100000)" />
+
+          <div class="row-actions">
+            <button class="btn" type="submit">Guardar</button>
+            <button id="btn-cancel-host-form" class="btn secondary" type="button">Cancelar</button>
+          </div>
+
+          <p id="host-form-error" class="error"></p>
+        </form>
+      </div>
+
+      <div class="row-actions">
+        <button class="btn secondary" id="btn-volver-roles-2" type="button">Volver</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>Conrado Cosentino - Yasmin Butti - Tao Olivera</small>
+    </div>
+  </footer>
+
+  <noscript style="display:block; text-align:center; padding:12px;"></noscript>
+
+  <script defer src="app.js"></script>
+</body>
+</html>
+
+
+
